@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Thompsons For Travel — Booking Process Manual</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Open+Sans:wght@400;600&family=Space+Mono:wght@700&display=swap');
+
+:root{
+  --navy:#0A52A0;
+  --navy-deep:#073963;
+  --cyan:#00AEEF;
+  --cyan-soft:#E4F6FE;
+  --ink:#1B2430;
+  --slate:#5B6B7C;
+  --slate-bg:#E9EDF1;
+  --paper:#FFFFFF;
+  --green:#17794A;
+  --red:#A9291F;
+  --amber:#B5720A;
+  --amber-bg:#FFF6E8;
+  --blue-bg:#EAF3FC;
+}
+
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  font-family:'Open Sans',Segoe UI,sans-serif;
+  color:var(--ink);
+  background:var(--paper);
+  font-size:14px;
+  line-height:1.6;
+}
+h1,h2,h3{font-family:'Nunito',Segoe UI,sans-serif;color:var(--navy);margin:0;}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px 60px;}
+
+header{
+  background:linear-gradient(135deg,var(--cyan-soft),#ffffff);
+  border-bottom:3px solid var(--cyan);
+  padding:28px 20px 24px;
+}
+.header-inner{max-width:1000px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;}
+.logo{font-family:'Nunito',sans-serif;font-weight:900;font-size:22px;color:var(--navy);}
+.logo span{display:block;font-size:12px;font-weight:700;color:var(--cyan);letter-spacing:1px;margin-top:-2px;}
+h1{font-size:26px;font-weight:900;}
+.subtitle{color:var(--slate);font-size:13.5px;margin-top:6px;max-width:600px;}
+
+.toc{
+  background:var(--slate-bg);
+  border-radius:12px;
+  padding:16px 20px;
+  margin:24px 0;
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.toc a{
+  font-family:'Space Mono',monospace;
+  font-size:10.5px;
+  text-transform:uppercase;
+  font-weight:700;
+  color:var(--navy-deep);
+  background:#fff;
+  border:1px solid #cfd8e0;
+  border-radius:999px;
+  padding:6px 14px;
+  text-decoration:none;
+}
+.toc a:hover{background:var(--cyan-soft);}
+
+.card{
+  background:#fff;
+  border:1px solid #E1E7ED;
+  border-radius:12px;
+  box-shadow:0 1px 2px rgba(10,82,160,0.06), 0 6px 18px rgba(10,82,160,0.06);
+  padding:24px 26px;
+  margin:20px 0;
+  scroll-margin-top:20px;
+}
+.card h2{font-size:19px;font-weight:800;display:flex;align-items:center;gap:12px;margin-bottom:6px;}
+.num{
+  font-family:'Space Mono',monospace;
+  font-size:13px;
+  font-weight:700;
+  color:#fff;
+  background:var(--navy);
+  border-radius:6px;
+  width:26px;height:26px;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.card p.lead{color:var(--slate);font-size:13.5px;margin:6px 0 16px;}
+
+ol.steps{margin:0;padding-left:0;list-style:none;counter-reset:step;}
+ol.steps li{
+  counter-increment:step;
+  position:relative;
+  padding:10px 0 10px 40px;
+  border-bottom:1px solid #EEF1F4;
+  font-size:13.5px;
+}
+ol.steps li:last-child{border-bottom:none;}
+ol.steps li::before{
+  content:counter(step);
+  position:absolute;left:0;top:9px;
+  font-family:'Space Mono',monospace;
+  font-weight:700;
+  font-size:11px;
+  color:var(--navy);
+  background:var(--cyan-soft);
+  border-radius:50%;
+  width:24px;height:24px;
+  display:flex;align-items:center;justify-content:center;
+}
+ol.steps li strong{color:var(--navy-deep);}
+
+ul.plain{margin:0;padding-left:20px;font-size:13.5px;}
+ul.plain li{margin-bottom:6px;}
+
+.callout{
+  border-radius:12px;
+  padding:14px 18px;
+  font-size:13px;
+  margin:14px 0;
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+}
+.callout.amber{background:var(--amber-bg);border:1px solid #F0DCB0;}
+.callout.amber .tag{color:var(--amber);}
+.callout.blue{background:var(--blue-bg);border:1px solid #C9E3F7;}
+.callout.blue .tag{color:var(--navy);}
+.callout .tag{
+  font-family:'Space Mono',monospace;
+  font-weight:700;
+  font-size:10px;
+  text-transform:uppercase;
+  flex-shrink:0;
+  padding-top:2px;
+}
+
+.rule{
+  background:var(--cyan-soft);
+  border-radius:12px;
+  padding:14px 18px;
+  font-size:13px;
+  margin:14px 0;
+  border-left:4px solid var(--navy);
+}
+.rule strong{color:var(--navy-deep);}
+
+table.req-table{
+  width:100%;
+  border-collapse:collapse;
+  margin:10px 0 14px;
+  font-size:13px;
+  border-radius:12px;
+  overflow:hidden;
+  border:1px solid #E1E7ED;
+}
+table.req-table th{
+  text-align:left;
+  background:var(--slate-bg);
+  color:var(--navy-deep);
+  font-weight:700;
+  padding:9px 14px;
+  width:45%;
+  font-size:12.5px;
+}
+table.req-table td{
+  padding:9px 14px;
+  border-top:1px solid #EEF1F4;
+  color:var(--ink);
+}
+table.req-table tr:not(:first-child) th{border-top:1px solid #dbe2e8;}
+
+.terminal{
+  background:var(--navy-deep);
+  color:#CFE8FA;
+  font-family:'Space Mono',monospace;
+  font-size:11px;
+  line-height:1.7;
+  border-radius:12px;
+  padding:16px 18px;
+  overflow-x:auto;
+  margin:10px 0 16px;
+  white-space:pre;
+}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.subcard{background:var(--slate-bg);border-radius:12px;padding:16px 18px;}
+.subcard h3{font-size:14.5px;font-weight:800;margin-bottom:8px;}
+
+footer{text-align:center;color:var(--slate);font-size:11.5px;padding:30px 20px 10px;}
+
+@media print{
+  .toc{display:none;}
+}
+
+@media (max-width:640px){
+  h1{font-size:21px;}
+  .card{padding:18px 16px;}
+  .grid2{grid-template-columns:1fr;}
+  .header-inner{align-items:flex-start;}
+  table.req-table{font-size:12px;}
+  table.req-table th{width:42%;padding:8px 10px;}
+  table.req-table td{padding:8px 10px;}
+  .terminal{font-size:10px;padding:12px 14px;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <div class="logo">Thompsons<span>For Travel</span></div>
+      <h1>Booking Process Manual</h1>
+      <p class="subtitle">From first enquiry to a finalised file. The full journey through UDMS, Amadeus and the tools in between.</p>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<nav class="toc">
+  <a href="#enquiry">1. Enquiry to quote</a>
+  <a href="#booking">2. Booking the trip</a>
+  <a href="#flights-hotels">3. Flights and hotels</a>
+  <a href="#payment">4. Payment and confirmation</a>
+  <a href="#ticketing">5. Ticketing and authorisation</a>
+  <a href="#finalising">6. Finalising the file</a>
+  <a href="#after">7. After the booking</a>
+  <a href="#essentials">8. Other essentials</a>
+</nav>
+
+<section class="card" id="enquiry">
+  <h2><span class="num">1</span>Enquiry to quote</h2>
+  <p class="lead">Every booking starts here, however the client reaches you.</p>
+  <ol class="steps">
+    <li>Receive and qualify the enquiry, whether it comes via <strong>chat, phone, email or a walk in</strong>.</li>
+    <li>Send a quote, including the <strong>insurance brochure</strong> for international trips and top up tours.</li>
+    <li>Once the client is interested and ready to book, ask for their <strong>passport</strong> and a <strong>signed booking form</strong>, found at the bottom of the quote.</li>
+  </ol>
+</section>
+
+<section class="card" id="booking">
+  <h2><span class="num">2</span>Booking the trip</h2>
+  <p class="lead">Turning the quote into a live booking on UDMS.</p>
+  <ol class="steps">
+    <li>Change the quote to a <strong>booking on UDMS</strong>.</li>
+    <li>Reprice services and <strong>hold the ROE</strong>.</li>
+    <li>Confirm the correct <strong>department and sale analysis</strong> are selected when the quote was first created, this carries through to the booking.</li>
+  </ol>
+  <div class="callout blue">
+    <span class="tag">Note</span>
+    <span>Full step by step screens for this stage live in the <strong>UDMS how to guide</strong>.</span>
+  </div>
+</section>
+
+<section class="card" id="flights-hotels">
+  <h2><span class="num">3</span>Flights and hotels</h2>
+  <div class="grid2">
+    <div class="subcard">
+      <h3>Flights</h3>
+      <ul class="plain">
+        <li>Book and hold flights.</li>
+        <li>Check the passport names match the booking form exactly.</li>
+      </ul>
+    </div>
+    <div class="subcard">
+      <h3>Hotels</h3>
+      <ul class="plain">
+        <li>If the rate isn't in cancellation, book it directly.</li>
+        <li>If it is in cancellation, book it provisionally and call the hotel to hold the space.</li>
+        <li>Know where to find each hotel's cancellation policy before you book.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="card" id="payment">
+  <h2><span class="num">4</span>Payment and confirmation</h2>
+  <ol class="steps">
+    <li>Send the <strong>confirmation invoice</strong>, or an on request invoice if that's what applies.</li>
+    <li>For international holidays, always include the <strong>travel insurance quote</strong>.</li>
+    <li>Add the <strong>indemnity form link</strong> and the method of payment, including the deposit value if one was requested.</li>
+    <li>Once the client pays, send the <strong>proof of payment (POP)</strong> to banking so it can be allocated to the booking on UDMS.</li>
+  </ol>
+</section>
+
+<section class="card" id="ticketing">
+  <h2><span class="num">5</span>Ticketing and authorisation</h2>
+  <ol class="steps">
+    <li>Reprice and, if necessary, check the <strong>corporate deals IT pricing</strong> reference for the correct fare code before issuing flights.</li>
+    <li>Send the <strong>authorisation email</strong> to issue flights, this goes to Wendy or Chantelle.</li>
+  </ol>
+  <div class="callout blue">
+    <span class="tag">Example</span>
+    <span>A ticketing request includes the UDMS reference, the instruction, the reason if urgent, and the payment type, shown below with placeholder details.</span>
+  </div>
+  <table class="req-table">
+    <tr><th>UDMS Reference Number</th><td>TH00000000</td></tr>
+    <tr><th>Instruction</th><td>Issue tickets</td></tr>
+    <tr><th>Fare expiring and time</th><td>08 Jun @ 23:59</td></tr>
+    <tr><th>Seats cancelling and time</th><td>Yes</td></tr>
+    <tr><th>Payment type</th><td>Cash / CC / CC to reflect</td></tr>
+  </table>
+  <div class="callout blue">
+    <span class="tag">Example</span>
+    <span>The PNR and fare pricing are pasted directly below the request, in the same format Amadeus displays them. Names and reference below are placeholders only.</span>
+  </div>
+  <pre class="terminal">--- TST RLR MSC ---
+RP/JNBT00000/JNBT00000            AA/SU   01JAN26/1000Z   0000000
+JNBT00000/0000WS/01JAN26
+  1.SMITH/JOHN MR(ADT)
+  2.SMITH/JANE MRS(ADT)
+  5  QR0000 V 21JUL 2*DURDOH HK2  1205 2340  21JUL  E  QR/0000000
+  6  QR0000 V 22JUL 3*DOHMLE HK2  0150 0825  22JUL  E  QR/0000000
+  9 APA COMPANY DETAILS: +27 (0)11 770 7700
+     THOMPSONS HOLIDAYS
+10 TK OK01JAN/JNBT00000
+12 OPC-08JUN:2359/1C8/QR CANCELLATION DUE TO NO TICKET DUR TIME
+
+FARE  I USD     000.00
+EQUIV   ZAR    0000.00
+TOTAL   ZAR   00000.00    BSR 00.00000000
+GRAND TOTAL ZAR   00000.00</pre>
+  <ol class="steps" start="3">
+    <li>Once authorisation is received, send flights to be issued with <strong>Airline Operations</strong>.</li>
+    <li>Change the <strong>ticket status</strong> once issued.</li>
+    <li>Fill in the <strong>Amadeus Segment form</strong>.</li>
+  </ol>
+  <div class="callout blue">
+    <span class="tag">Reference</span>
+    <span>Open the <a href="https://vb001437.sharepoint.com/:x:/r/sites/ThompsonsForTravl/Ecommerce/Airlines/Amadeus%20Monthly%20stats%20and%20Segments.xlsx?d=wa1604562039741c49206f21c719a7242&csf=1&web=1&e=xOzQ4s" target="_blank" rel="noopener">Amadeus Monthly Stats and Segments sheet</a> to log each segment. Columns tracked: Airline, PNR, TH reference, issue date, travel date, passenger surname, total fare, airport taxes, fare type (NDC, published or corporate), routing, total flight segments, and agent name.</span>
+  </div>
+  <div class="callout amber">
+    <span class="tag">To confirm</span>
+    <span>The corporate IT pricing reference sheet and a sample authorisation email are available in the Training Library. Link these directly once the sheet is added there.</span>
+  </div>
+</section>
+
+<section class="card" id="finalising">
+  <h2><span class="num">6</span>Finalising the file</h2>
+  <ol class="steps">
+    <li>Book or confirm any services that were left in cancellation.</li>
+    <li>Confirm the signed indemnity form has been received.</li>
+    <li>Save all documents and tickets as <strong>PDF</strong>, in the client's folder, and encrypt them.</li>
+    <li>Send the client their <strong>itinerary</strong>.</li>
+  </ol>
+  <div class="callout blue">
+    <span class="tag">Example</span>
+    <span>A good itinerary email confirms the booking, recommends arriving early for check in, and covers the essentials: resort fees and taxes payable directly to hotels, credit card and deposit requirements at check in, passport validity (minimum 6 months after return, at least 3 blank pages), and whether travel insurance and visas are needed for that destination. Always ask the client to confirm receipt.</span>
+  </div>
+  <ol class="steps" start="5">
+    <li>Take a <strong>screenshot of the UDMS costing report</strong> for the file.</li>
+    <li>Fill in the <strong>booking sheet</strong> to help track the booking monthly.</li>
+  </ol>
+</section>
+
+<section class="card" id="after">
+  <h2><span class="num">7</span>After the booking</h2>
+  <p class="lead">What to do when things change after a booking is live.</p>
+
+  <h3 style="font-size:15px;color:var(--navy-deep);margin:14px 0 6px;">Prepayments</h3>
+  <p style="font-size:13.5px;">Prepayments can be checked directly on UDMS.</p>
+
+  <h3 style="font-size:15px;color:var(--navy-deep);margin:18px 0 6px;">Refunds</h3>
+  <ul class="plain">
+    <li>Credit card refund</li>
+    <li>EFT refund</li>
+    <li>Airline refund</li>
+  </ul>
+  <div class="callout blue">
+    <span class="tag">Reference</span>
+    <span>Refund forms and training material live in the <a href="https://vb001437.sharepoint.com/:f:/r/sites/ThompsonsForTravl/Ecommerce/Useful%20Documents?d=wc92d44e02a9542e1862fe051c759771e&csf=1&web=1&e=PIsNZx" target="_blank" rel="noopener">Useful Documents folder</a>.</span>
+  </div>
+  <div class="callout amber">
+    <span class="tag">To confirm</span>
+    <span>A step by step refunds manual, walking through each of the three types above, is still to be written. This section will be expanded once that's ready.</span>
+  </div>
+
+  <h3 style="font-size:15px;color:var(--navy-deep);margin:18px 0 6px;">Transferring funds between bookings</h3>
+  <p style="font-size:13.5px;margin-bottom:8px;">Only used in these two situations:</p>
+  <ul class="plain">
+    <li>A repeat client has overpaid, and the extra funds are used towards a new booking.</li>
+    <li>A service was cancelled, and the open funds are used on another reference.</li>
+  </ul>
+
+  <h3 style="font-size:15px;color:var(--navy-deep);margin:18px 0 6px;">Changing dates or room types</h3>
+  <div class="rule">
+    <strong>The big rule:</strong> you cannot remove a flight line that's already been issued, and you cannot delete a service that's already been paid.
+  </div>
+</section>
+
+<section class="card" id="essentials">
+  <h2><span class="num">8</span>Other essentials</h2>
+
+  <h3 style="font-size:15px;color:var(--navy-deep);margin-bottom:6px;">Rate queries</h3>
+  <div class="callout amber">
+    <span class="tag">To confirm</span>
+    <span>A dedicated rate queries manual is still to be built.</span>
+  </div>
+
+  <h3 style="font-size:15px;color:var(--navy-deep);margin:18px 0 6px;">Authorisations needed</h3>
+  <ul class="plain">
+    <li>Before the first ticket is issued</li>
+    <li>Before a refund</li>
+    <li>Before a prepayment</li>
+    <li>Before a fund transfer</li>
+  </ul>
+
+  <h3 style="font-size:15px;color:var(--navy-deep);margin:18px 0 6px;">Out of office and handover</h3>
+  <ul class="plain">
+    <li>Set your out of office before you go.</li>
+    <li>Forward your emails, and make sure a handover is in place.</li>
+    <li>Name the agent who's covering for you.</li>
+  </ul>
+  <div class="callout blue">
+    <span class="tag">Reference</span>
+    <span>Shift and chat cover is set out in the <a href="https://vb001437.sharepoint.com/:x:/r/sites/ThompsonsForTravl/Online%20Schedule/Schedules/Copy%20of%20TFT%20Online%20Chat%20Schedule%20from%20November.xlsx?d=wd020dcf47ccb493faf307cf0685a9d65&csf=1&web=1&e=GWfnCY" target="_blank" rel="noopener">Online Chat Schedule</a>.</span>
+  </div>
+
+  <h3 style="font-size:15px;color:var(--navy-deep);margin:18px 0 6px;">Additional reference</h3>
+  <div class="callout blue">
+    <span class="tag">Reference</span>
+    <span><a href="https://vb001437.sharepoint.com/:x:/s/COT/IQBYzXAxzkSoSqHUiBKnfWe_AaaHxetJoeDDMrzIDYj3nY0?e=HosRUj" target="_blank" rel="noopener">Supporting reference spreadsheet</a>.</span>
+  </div>
+</section>
+
+</div>
+
+<footer>Thompsons For Travel · Booking Process Manual · Training Library</footer>
+
+</body>
+</html>
