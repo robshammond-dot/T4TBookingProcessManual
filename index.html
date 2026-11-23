@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Thompsons For Travel — Booking Process Manual</title>
+<title>Thompsons For Travel - Booking Process Manual</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Open+Sans:wght@400;600&family=Space+Mono:wght@700&display=swap');
 
@@ -193,10 +193,27 @@ table.req-table tr:not(:first-child) th{border-top:1px solid #dbe2e8;}
 .subcard{background:var(--slate-bg);border-radius:12px;padding:16px 18px;}
 .subcard h3{font-size:14.5px;font-weight:800;margin-bottom:8px;}
 
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 16px;}
+.flow span{background:var(--cyan-soft);color:var(--navy-deep);font-size:12px;font-weight:600;border-radius:999px;padding:5px 12px;}
+.flow i{color:var(--cyan);font-style:normal;font-weight:700;}
+.tpl{background:var(--slate-bg);border-radius:12px;padding:14px 18px;margin:10px 0 14px;}
+.tpl-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;}
+.tpl-head h4{margin:0;font-family:'Nunito',sans-serif;font-size:14px;font-weight:800;color:var(--navy-deep);}
+.tpl pre{margin:0;background:#fff;border:1px solid #dbe2e8;border-radius:8px;padding:12px 14px;font-family:'Open Sans',sans-serif;font-size:12.5px;line-height:1.7;white-space:pre-wrap;}
+.copybtn{font-family:'Space Mono',monospace;font-size:10.5px;font-weight:700;text-transform:uppercase;color:#fff;background:var(--navy);border:none;border-radius:999px;padding:6px 14px;cursor:pointer;}
+.copybtn:hover{background:var(--navy-deep);}
+.copybtn.done{background:var(--green);}
+h3.sub{font-size:15px;color:var(--navy-deep);margin:18px 0 6px;}
+h4.mini{font-family:'Nunito',sans-serif;font-size:13.5px;font-weight:800;color:var(--navy);margin:14px 0 6px;}
+
 footer{text-align:center;color:var(--slate);font-size:11.5px;padding:30px 20px 10px;}
 
 @media print{
-  .toc{display:none;}
+  .toc,.copybtn{display:none;}
+  .callout,.rule,.subcard,.tpl,table.req-table,.terminal,ol.steps li{break-inside:avoid;page-break-inside:avoid;}
+  h2,h3,h4{break-after:avoid;page-break-after:avoid;}
+  .grid2{break-inside:avoid;page-break-inside:avoid;}
+  #flights-hotels{break-inside:avoid;page-break-inside:avoid;}
 }
 
 @media (max-width:640px){
@@ -275,17 +292,26 @@ footer{text-align:center;color:var(--slate);font-size:11.5px;padding:30px 20px 1
       <ul class="plain">
         <li>If the rate isn't in cancellation, book it directly.</li>
         <li>If it is in cancellation, book it provisionally and call the hotel to hold the space.</li>
-        <li>Know where to find each hotel's cancellation policy before you book.</li>
+        <li>Know where to find each hotel's cancellation policy before you book (under <strong>Basis</strong>).</li>
       </ul>
     </div>
+  </div>
+  <div class="callout amber">
+    <span class="tag">Note</span>
+    <span>You can't provisionally hold an <strong>API service</strong>. Call the hotel instead.</span>
+  </div>
+  <div class="callout blue">
+    <span class="tag">Note</span>
+    <span>Full step by step screens for this stage live in the <strong>UDMS how to guide</strong>.</span>
   </div>
 </section>
 
 <section class="card" id="payment">
   <h2><span class="num">4</span>Payment and confirmation</h2>
   <ol class="steps">
-    <li>Send the <strong>confirmation invoice</strong>, or an on request invoice if that's what applies.</li>
+    <li>Send the <strong>confirmation invoice</strong>, or an on request invoice if that's what applies. You're allowed to add a <strong>small buffer</strong> to help with ROE changes and increased airport taxes.</li>
     <li>For international holidays, always include the <strong>travel insurance quote</strong>.</li>
+    <li>You're responsible for advising clients of all <strong>visa and travel requirements</strong>.</li>
     <li>Add the <strong>indemnity form link</strong> and the method of payment, including the deposit value if one was requested.</li>
     <li>Once the client pays, send the <strong>proof of payment (POP)</strong> to banking so it can be allocated to the booking on UDMS.</li>
   </ol>
@@ -294,7 +320,7 @@ footer{text-align:center;color:var(--slate);font-size:11.5px;padding:30px 20px 1
 <section class="card" id="ticketing">
   <h2><span class="num">5</span>Ticketing and authorisation</h2>
   <ol class="steps">
-    <li>Reprice and, if necessary, check the <strong>corporate deals IT pricing</strong> reference for the correct fare code before issuing flights.</li>
+    <li>Reprice and, if necessary, check the <strong>corporate deals IT pricing</strong> reference for the correct fare code before issuing flights. Flights <strong>can't be repriced if they were booked as NDC</strong>.</li>
     <li>Send the <strong>authorisation email</strong> to issue flights, this goes to Wendy or Chantelle.</li>
   </ol>
   <div class="callout blue">
@@ -328,25 +354,26 @@ FARE  I USD     000.00
 EQUIV   ZAR    0000.00
 TOTAL   ZAR   00000.00    BSR 00.00000000
 GRAND TOTAL ZAR   00000.00</pre>
-  <ol class="steps" start="3">
+  <ol class="steps" start="3" style="counter-reset:step 2;">
     <li>Once authorisation is received, send flights to be issued with <strong>Airline Operations</strong>.</li>
-    <li>Change the <strong>ticket status</strong> once issued.</li>
+    <li>Change the <strong>ticket status</strong> on UDMS once issued.</li>
     <li>Fill in the <strong>Amadeus Segment form</strong>.</li>
   </ol>
   <div class="callout blue">
     <span class="tag">Reference</span>
     <span>Open the <a href="https://vb001437.sharepoint.com/:x:/r/sites/ThompsonsForTravl/Ecommerce/Airlines/Amadeus%20Monthly%20stats%20and%20Segments.xlsx?d=wa1604562039741c49206f21c719a7242&csf=1&web=1&e=xOzQ4s" target="_blank" rel="noopener">Amadeus Monthly Stats and Segments sheet</a> to log each segment. Columns tracked: Airline, PNR, TH reference, issue date, travel date, passenger surname, total fare, airport taxes, fare type (NDC, published or corporate), routing, total flight segments, and agent name.</span>
   </div>
-  <div class="callout amber">
-    <span class="tag">To confirm</span>
-    <span>The corporate IT pricing reference sheet and a sample authorisation email are available in the Training Library. Link these directly once the sheet is added there.</span>
+  <div class="callout blue">
+    <span class="tag">Reference</span>
+    <span>Fare codes for corporate deals are in the <a href="https://vb001437.sharepoint.com/:x:/s/COT/EVjNcDHORKhKodSIEqd9Z78BhYMpesOHiPGZRPW-5hq_qA?e=wSpKg4" target="_blank" rel="noopener">IT pricing sheet</a>.</span>
   </div>
 </section>
 
 <section class="card" id="finalising">
   <h2><span class="num">6</span>Finalising the file</h2>
   <ol class="steps">
-    <li>Book or confirm any services that were left in cancellation.</li>
+    <li>Book or confirm any services that were left in cancellation, and finalise.</li>
+    <li>Check that your <strong>balancing</strong> is correct.</li>
     <li>Confirm the signed indemnity form has been received.</li>
     <li>Save all documents and tickets as <strong>PDF</strong>, in the client's folder, and encrypt them.</li>
     <li>Send the client their <strong>itinerary</strong>.</li>
@@ -355,7 +382,7 @@ GRAND TOTAL ZAR   00000.00</pre>
     <span class="tag">Example</span>
     <span>A good itinerary email confirms the booking, recommends arriving early for check in, and covers the essentials: resort fees and taxes payable directly to hotels, credit card and deposit requirements at check in, passport validity (minimum 6 months after return, at least 3 blank pages), and whether travel insurance and visas are needed for that destination. Always ask the client to confirm receipt.</span>
   </div>
-  <ol class="steps" start="5">
+  <ol class="steps" start="6" style="counter-reset:step 5;">
     <li>Take a <strong>screenshot of the UDMS costing report</strong> for the file.</li>
     <li>Fill in the <strong>booking sheet</strong> to help track the booking monthly.</li>
   </ol>
@@ -365,22 +392,104 @@ GRAND TOTAL ZAR   00000.00</pre>
   <h2><span class="num">7</span>After the booking</h2>
   <p class="lead">What to do when things change after a booking is live.</p>
 
-  <h3 style="font-size:15px;color:var(--navy-deep);margin:14px 0 6px;">Prepayments</h3>
-  <p style="font-size:13.5px;">Prepayments can be checked directly on UDMS.</p>
+  <h3 class="sub" id="prepayments" style="margin-top:14px;">Prepayments and supplier invoices</h3>
+  <p style="font-size:13.5px;margin-bottom:4px;">Suppliers are paid through the prepayment process. Prepayments can be checked directly on UDMS.</p>
+  <div class="flow">
+    <span>UDMS report per currency</span><i>&rarr;</i>
+    <span>Bookings now payable</span><i>&rarr;</i>
+    <span>Durban Accounts extract invoices</span><i>&rarr;</i>
+    <span>Invoice checked</span><i>&rarr;</i>
+    <span>Prepayment mailbox</span><i>&rarr;</i>
+    <span>BOT processes</span><i>&rarr;</i>
+    <span>Supplier paid</span>
+  </div>
+  <div class="rule">
+    <strong>Your part:</strong> make sure the <strong>payment terms on UDMS are correct</strong>. The report uses them to find which bookings have become payable.
+  </div>
 
-  <h3 style="font-size:15px;color:var(--navy-deep);margin:18px 0 6px;">Refunds</h3>
-  <ul class="plain">
-    <li>Credit card refund</li>
-    <li>EFT refund</li>
-    <li>Airline refund</li>
-  </ul>
+  <h4 class="mini">Supplier invoices on your booking</h4>
+  <ol class="steps">
+    <li>The invoice must be <strong>loaded into the booking</strong>.</li>
+    <li>The invoice must <strong>match, or be less than, the line loaded in UDMS</strong>.</li>
+    <li>If the invoice is more than the UDMS line, an <strong>explanation is needed</strong>. Check the loaded rate first, see <a href="#rate-queries">Rate queries</a>.</li>
+    <li><strong>PI the invoice</strong> with the correct amount.</li>
+  </ol>
+
+  <h4 class="mini">What every invoice needs, so the BOT can read it</h4>
+  <table class="req-table">
+    <tr><th>Division and address</th><td>Addressed to <strong>Thompsons Holidays</strong>, with the correct company address</td></tr>
+    <tr><th>VAT number (domestic payments)</th><td>4900180755</td></tr>
+    <tr><th>Confirmation number</th><td>The one given at the time of booking</td></tr>
+    <tr><th>TH reference number</th><td>Clearly shown</td></tr>
+    <tr><th>Arrival and departure dates</th><td>Must match the booking</td></tr>
+  </table>
+  <p style="font-size:13.5px;">When all of the above is correct, domestic payments should be paid within <strong>24 hours</strong> and foreign payments within <strong>48 hours</strong>. An incomplete, wrongly addressed or incorrect invoice can stop the BOT from reading it, and the payment is delayed.</p>
+
   <div class="callout blue">
-    <span class="tag">Reference</span>
-    <span>Refund forms and training material live in the <a href="https://vb001437.sharepoint.com/:f:/r/sites/ThompsonsForTravl/Ecommerce/Useful%20Documents?d=wc92d44e02a9542e1862fe051c759771e&csf=1&web=1&e=PIsNZx" target="_blank" rel="noopener">Useful Documents folder</a>.</span>
+    <span class="tag">Urgent</span>
+    <span>If a payment is needed as soon as possible, send the invoice directly to <strong>cullinanprepayments@cullinan.co.za</strong> and copy Devan. The invoice still needs everything in the table above.</span>
+  </div>
+  <div class="callout blue">
+    <span class="tag">Banking details</span>
+    <span>New or changed supplier banking details are verified by Angie Singh in Durban Accounts. Send her a <strong>bank letter not older than 3 months</strong>, with accounts payable in copy. If the payment is to an individual, include a copy of their <strong>ID or passport</strong>.</span>
+  </div>
+
+  <h3 class="sub" id="refunds">Refunds</h3>
+  <ol class="steps">
+    <li>Copy the right template below into a new email and fill in every line.</li>
+    <li>Use the subject line <strong>TH reference / Refund</strong>, for example <em>TH00000000 / Refund</em>.</li>
+    <li>Add a short note on what happened, and attach what's needed for that refund type.</li>
+    <li>Email it to <strong>Chantelle and Caren</strong>. Chantelle approves the refund, then Caren or Thembi process it into UDMS, usually on a Thursday or Friday.</li>
+  </ol>
+
+  <div class="tpl">
+    <div class="tpl-head"><h4>Credit card refund (Paygate)</h4><button class="copybtn" data-copy="tpl-cc">Copy template</button></div>
+<pre id="tpl-cc">CREDIT CARD REFUND VIA PAYGATE
+Today's date:
+Consultant:
+TH reference:
+BOOKING DETAILS
+Pax name:
+Departure date (dd-mm-yyyy):
+Destination:
+Refund amount:
+Profit amount retained:
+Reason for refund:
+Paygate amount received:
+Date Paygate received (dd-mm-yyyy):
+Authorised by:</pre>
+  </div>
+
+  <div class="tpl">
+    <div class="tpl-head"><h4>EFT refund (cheque requisition)</h4><button class="copybtn" data-copy="tpl-eft">Copy template</button></div>
+<pre id="tpl-eft">CHEQUE REQUISITION
+Date:
+TH reference:
+Refund amount:
+Profit amount retained:
+Payable to:
+Pax name:
+Destination:
+Departure date:
+Agency:
+Agent:
+REASON FOR PAYMENT
+Refund:
+Comm:
+Other:
+Detail:
+Requested by:
+Authorised by:</pre>
   </div>
   <div class="callout amber">
+    <span class="tag">EFT refunds</span>
+    <span>Above the requisition, add the client's <strong>email address and contact number</strong>. Attach a copy of their <strong>ID</strong> and a <strong>bank confirmation letter</strong> not older than 3 months.</span>
+  </div>
+
+  <h4 class="mini">Airline refund</h4>
+  <div class="callout amber">
     <span class="tag">To confirm</span>
-    <span>A step by step refunds manual, walking through each of the three types above, is still to be written. This section will be expanded once that's ready.</span>
+    <span>Steps for airline refunds are still to be added.</span>
   </div>
 
   <h3 style="font-size:15px;color:var(--navy-deep);margin:18px 0 6px;">Transferring funds between bookings</h3>
@@ -399,11 +508,13 @@ GRAND TOTAL ZAR   00000.00</pre>
 <section class="card" id="essentials">
   <h2><span class="num">8</span>Other essentials</h2>
 
-  <h3 style="font-size:15px;color:var(--navy-deep);margin-bottom:6px;">Rate queries</h3>
-  <div class="callout amber">
-    <span class="tag">To confirm</span>
-    <span>A dedicated rate queries manual is still to be built.</span>
-  </div>
+  <h3 class="sub" id="rate-queries" style="margin-top:0;">Rate queries</h3>
+  <p style="font-size:13.5px;margin-bottom:4px;">Use this when a supplier invoice doesn't match what's loaded on UDMS.</p>
+  <ol class="steps">
+    <li>Check the <strong>loaded rate is correct as per the contract</strong>.</li>
+    <li>If the loaded rate is correct, request a <strong>correct invoice from the supplier</strong>.</li>
+    <li>If the loaded rate is wrong, involve <strong>rate queries</strong> and the <strong>product manager</strong> (Trudie and the destination PCE).</li>
+  </ol>
 
   <h3 style="font-size:15px;color:var(--navy-deep);margin:18px 0 6px;">Authorisations needed</h3>
   <ul class="plain">
@@ -421,7 +532,7 @@ GRAND TOTAL ZAR   00000.00</pre>
   </ul>
   <div class="callout blue">
     <span class="tag">Reference</span>
-    <span>Shift and chat cover is set out in the <a href="https://vb001437.sharepoint.com/:x:/r/sites/ThompsonsForTravl/Online%20Schedule/Schedules/Copy%20of%20TFT%20Online%20Chat%20Schedule%20from%20November.xlsx?d=wd020dcf47ccb493faf307cf0685a9d65&csf=1&web=1&e=GWfnCY" target="_blank" rel="noopener">Online Chat Schedule</a>.</span>
+    <span>Shift and chat cover is set out in the <a href="https://vb001437.sharepoint.com/sites/ThompsonsForTravelFreshChat/SitePages/Chat-Roster.aspx" target="_blank" rel="noopener">Chat Roster</a> on the Knowledge Hub.</span>
   </div>
 
   <h3 style="font-size:15px;color:var(--navy-deep);margin:18px 0 6px;">Additional reference</h3>
@@ -433,7 +544,18 @@ GRAND TOTAL ZAR   00000.00</pre>
 
 </div>
 
-<footer>Thompsons For Travel · Booking Process Manual · Training Library</footer>
+<footer>Thompsons For Travel · Booking Process Manual · Training Library · Updated November 2026</footer>
+
+<script>
+document.querySelectorAll('.copybtn').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=document.getElementById(b.dataset.copy).innerText;
+    function ok(){b.textContent='Copied';b.classList.add('done');setTimeout(function(){b.textContent='Copy template';b.classList.remove('done');},1800);}
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb);}else{fb();}
+    function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok();}catch(e){}document.body.removeChild(a);}
+  });
+});
+</script>
 
 </body>
 </html>
