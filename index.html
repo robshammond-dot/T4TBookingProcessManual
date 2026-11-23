@@ -200,6 +200,8 @@ table.req-table tr:not(:first-child) th{border-top:1px solid #dbe2e8;}
 .tpl-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;}
 .tpl-head h4{margin:0;font-family:'Nunito',sans-serif;font-size:14px;font-weight:800;color:var(--navy-deep);}
 .tpl pre{margin:0;background:#fff;border:1px solid #dbe2e8;border-radius:8px;padding:12px 14px;font-family:'Open Sans',sans-serif;font-size:12.5px;line-height:1.7;white-space:pre-wrap;}
+.linkbtn{display:inline-block;font-family:'Space Mono',monospace;font-size:10.5px;font-weight:700;text-transform:uppercase;color:#fff;background:var(--navy);border-radius:999px;padding:7px 16px;text-decoration:none;}
+.linkbtn:hover{background:var(--navy-deep);}
 .copybtn{font-family:'Space Mono',monospace;font-size:10.5px;font-weight:700;text-transform:uppercase;color:#fff;background:var(--navy);border:none;border-radius:999px;padding:6px 14px;cursor:pointer;}
 .copybtn:hover{background:var(--navy-deep);}
 .copybtn.done{background:var(--green);}
@@ -210,6 +212,7 @@ footer{text-align:center;color:var(--slate);font-size:11.5px;padding:30px 20px 1
 
 @media print{
   .toc,.copybtn{display:none;}
+  .linkbtn{background:none;color:var(--navy);padding:0;text-decoration:underline;}
   .callout,.rule,.subcard,.tpl,table.req-table,.terminal,ol.steps li{break-inside:avoid;page-break-inside:avoid;}
   h2,h3,h4{break-after:avoid;page-break-after:avoid;}
   .grid2{break-inside:avoid;page-break-inside:avoid;}
@@ -436,50 +439,23 @@ GRAND TOTAL ZAR   00000.00</pre>
 
   <h3 class="sub" id="refunds">Refunds</h3>
   <ol class="steps">
-    <li>Copy the right template below into a new email and fill in every line.</li>
+    <li>Open the right template below and fill in every line.</li>
     <li>Use the subject line <strong>TH reference / Refund</strong>, for example <em>TH00000000 / Refund</em>.</li>
     <li>Add a short note on what happened, and attach what's needed for that refund type.</li>
     <li>Email it to <strong>Chantelle and Caren</strong>. Chantelle approves the refund, then Caren or Thembi process it into UDMS, usually on a Thursday or Friday.</li>
   </ol>
 
-  <div class="tpl">
-    <div class="tpl-head"><h4>Credit card refund (Paygate)</h4><button class="copybtn" data-copy="tpl-cc">Copy template</button></div>
-<pre id="tpl-cc">CREDIT CARD REFUND VIA PAYGATE
-Today's date:
-Consultant:
-TH reference:
-BOOKING DETAILS
-Pax name:
-Departure date (dd-mm-yyyy):
-Destination:
-Refund amount:
-Profit amount retained:
-Reason for refund:
-Paygate amount received:
-Date Paygate received (dd-mm-yyyy):
-Authorised by:</pre>
-  </div>
-
-  <div class="tpl">
-    <div class="tpl-head"><h4>EFT refund (cheque requisition)</h4><button class="copybtn" data-copy="tpl-eft">Copy template</button></div>
-<pre id="tpl-eft">CHEQUE REQUISITION
-Date:
-TH reference:
-Refund amount:
-Profit amount retained:
-Payable to:
-Pax name:
-Destination:
-Departure date:
-Agency:
-Agent:
-REASON FOR PAYMENT
-Refund:
-Comm:
-Other:
-Detail:
-Requested by:
-Authorised by:</pre>
+  <div class="grid2" style="margin:10px 0 14px;">
+    <div class="subcard">
+      <h3>Credit card refund</h3>
+      <p style="font-size:13px;margin:0 0 10px;">Paygate refund request template.</p>
+      <a class="linkbtn" href="https://vb001437.sharepoint.com/sites/ThompsonsForTravelFreshChat/Training%20Library/Forms/AllItems.aspx?viewid=6f1b35ed%2D2d8c%2D4ffa%2D83d5%2D47939d881e1d&amp;id=%2Fsites%2FThompsonsForTravelFreshChat%2FTraining%20Library%2F%5FPaygate%20Refund%20request%2Emsg&amp;parent=%2Fsites%2FThompsonsForTravelFreshChat%2FTraining%20Library" target="_blank" rel="noopener">Open template</a>
+    </div>
+    <div class="subcard">
+      <h3>EFT refund</h3>
+      <p style="font-size:13px;margin:0 0 10px;">Cheque requisition template.</p>
+      <a class="linkbtn" href="https://vb001437.sharepoint.com/sites/ThompsonsForTravelFreshChat/Training%20Library/Forms/AllItems.aspx?viewid=6f1b35ed%2D2d8c%2D4ffa%2D83d5%2D47939d881e1d&amp;id=%2Fsites%2FThompsonsForTravelFreshChat%2FTraining%20Library%2F%5FEFT%20REFUND%2Emsg&amp;parent=%2Fsites%2FThompsonsForTravelFreshChat%2FTraining%20Library" target="_blank" rel="noopener">Open template</a>
+    </div>
   </div>
   <div class="callout amber">
     <span class="tag">EFT refunds</span>
@@ -534,28 +510,12 @@ Authorised by:</pre>
     <span class="tag">Reference</span>
     <span>Shift and chat cover is set out in the <a href="https://vb001437.sharepoint.com/sites/ThompsonsForTravelFreshChat/SitePages/Chat-Roster.aspx" target="_blank" rel="noopener">Chat Roster</a> on the Knowledge Hub.</span>
   </div>
-
-  <h3 style="font-size:15px;color:var(--navy-deep);margin:18px 0 6px;">Additional reference</h3>
-  <div class="callout blue">
-    <span class="tag">Reference</span>
-    <span><a href="https://vb001437.sharepoint.com/:x:/s/COT/IQBYzXAxzkSoSqHUiBKnfWe_AaaHxetJoeDDMrzIDYj3nY0?e=HosRUj" target="_blank" rel="noopener">Supporting reference spreadsheet</a>.</span>
-  </div>
 </section>
 
 </div>
 
 <footer>Thompsons For Travel · Booking Process Manual · Training Library · Updated November 2026</footer>
 
-<script>
-document.querySelectorAll('.copybtn').forEach(function(b){
-  b.addEventListener('click',function(){
-    var t=document.getElementById(b.dataset.copy).innerText;
-    function ok(){b.textContent='Copied';b.classList.add('done');setTimeout(function(){b.textContent='Copy template';b.classList.remove('done');},1800);}
-    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb);}else{fb();}
-    function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok();}catch(e){}document.body.removeChild(a);}
-  });
-});
-</script>
 
 </body>
 </html>
